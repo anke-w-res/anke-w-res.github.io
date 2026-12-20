@@ -1,9 +1,9 @@
 ---
-title: 'Example Course Title (Template)'
-code: 'COURSE 101'
+title: 'Gradutation Project'
+code: 'AUTO3099'
 description: 'One or two sentences describing the course, its level, and what students will learn.'
-term: 'Spring 2027'
-institution: 'Department / University'
+term: 'Spring 2024/2025'
+institution: 'School of Mechanical Engineering and Automation / Harbin Insitute of Technology(Shenzhen)'
 # url: https://example.com/course
 importance: 1
 category: current
