@@ -1,0 +1,1 @@
+./scripts/yarn.sh commitlint --edit "$1"

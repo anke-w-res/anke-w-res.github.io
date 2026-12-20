@@ -1,0 +1,6 @@
+# GitHub users and repositories shown on /repositories/.
+# Enable site.repositories.githubUsers and githubRepos in src/config/site.ts
+# after adding entries here.
+github_users: []
+github_repos: []
+repo_description_lines_max: 2

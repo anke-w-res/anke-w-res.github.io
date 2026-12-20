@@ -1,0 +1,18 @@
+# RenderCV YAML format — https://docs.rendercv.com/
+# Used by the CV page when site.cv.format is 'rendercv'.
+
+cv:
+  name: Anke Wang
+  label: Researcher
+  location: ''
+  email: ''
+  website: https://anke-w-res.github.io
+  summary: Researcher working in robotics, machine learning, and intelligent systems. Research interests include robotics and multi-robot systems, world models and representation learning, and intelligent control.
+  social_networks: []
+  sections:
+    education: []
+    experience: []
+    publications: []
+    awards: []
+    skills: []
+    interests: []

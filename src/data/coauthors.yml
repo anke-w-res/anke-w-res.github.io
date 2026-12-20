@@ -1,0 +1,8 @@
+# Link co-authors shown on the publications page.
+#
+# Format:
+#   LastName:
+#     url: https://example.com
+#     scholar: SCHOLAR_ID
+#     orcid: 0000-0000-0000-0000
+{}

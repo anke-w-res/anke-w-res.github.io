@@ -1,0 +1,70 @@
+image: node:24
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Override in Settings → CI/CD → Variables:
+#   ASTRO_SITE  Site origin, e.g. https://username.gitlab.io
+#   ASTRO_BASE  Base path for project pages, e.g. /repo-name
+#               Leave unset for user/group pages (username.gitlab.io)
+# ──────────────────────────────────────────────────────────────────────────────
+variables:
+  NODE_ENV: production
+  # Replace these examples with your deployment URL in CI/CD variables.
+  ASTRO_SITE: https://username.gitlab.io
+  ASTRO_BASE: /as-folio
+
+stages:
+  - validate
+  - test
+  - build
+  - deploy
+
+cache:
+  key: '$CI_COMMIT_REF_SLUG'
+  paths:
+    - .yarn/global/
+    - node_modules/
+
+before_script:
+  - ./scripts/yarn.sh install --immutable
+
+typecheck:
+  stage: validate
+  interruptible: true
+  script:
+    - ./scripts/yarn.sh test:types
+
+lint:
+  stage: validate
+  interruptible: true
+  script:
+    - ./scripts/yarn.sh lint:ci
+
+unit-test:
+  stage: test
+  interruptible: true
+  script:
+    - ./scripts/yarn.sh test
+
+build:
+  stage: build
+  interruptible: true
+  script:
+    - ./scripts/yarn.sh build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+pages:
+  stage: deploy
+  needs: [build]
+  before_script: []
+  script:
+    - echo "Publishing dist/ to GitLab Pages"
+  pages:
+    publish: dist
+  artifacts:
+    paths:
+      - dist
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Anke Wang",
+    "label": "Researcher",
+    "email": "",
+    "phone": "",
+    "url": "https://anke-w-res.github.io",
+    "summary": "Researcher working in robotics, machine learning, and intelligent systems.",
+    "location": {
+      "city": "",
+      "region": "",
+      "countryCode": ""
+    },
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "anke-w-res",
+        "url": "https://github.com/anke-w-res"
+      }
+    ]
+  },
+  "work": [],
+  "education": [],
+  "awards": [],
+  "publications": [],
+  "skills": [],
+  "languages": [],
+  "interests": [],
+  "meta": {
+    "version": "v1.0.0",
+    "lastModified": "2026-12-20T00:00:00+08:00"
+  }
+}

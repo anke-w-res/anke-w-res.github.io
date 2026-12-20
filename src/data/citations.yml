@@ -1,0 +1,4 @@
+# Citation counts keyed by google_scholar_id (generated from OpenAlex).
+# Entries are added automatically when publications include both
+# google_scholar_id and doi; see scripts/update-citations.ts.
+{}

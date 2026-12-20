@@ -1,0 +1,56 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      - name: Install dependencies
+        run: ./scripts/yarn.sh install --immutable
+
+      - name: Build site
+        run: ./scripts/yarn.sh build
+        env:
+          # Standard GitHub Pages defaults:
+          # - <owner>.github.io repository → site at the domain root
+          # - any other repository → project page at /<repo-name>
+          # Set ASTRO_SITE / ASTRO_BASE repository Actions variables to override.
+          # Custom domain at the root: ASTRO_SITE=https://example.org and ASTRO_BASE=/
+          ASTRO_SITE: "${{ vars.ASTRO_SITE || format('https://{0}.github.io', github.repository_owner) }}"
+          # Astro treats '/' as the root base for <owner>.github.io repositories.
+          ASTRO_BASE: "${{ vars.ASTRO_BASE || (github.event.repository.name == format('{0}.github.io', github.repository_owner) && '/' || format('/{0}', github.event.repository.name)) }}"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/
+
+  deploy:
+    name: Deploy
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
